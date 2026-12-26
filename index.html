@@ -1,0 +1,208 @@
+<!--
+  Pour Vince — Interactive Birthday Card
+  Copyright (c) 2026 Diandra Marques (@dicarvalho.prof).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour Vince</title>
+
+  <!-- Favicon & Meta (assets) -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="description" content="An interactive birthday card for Vince — from Didi, with love from Brazil to France.">
+  <meta name="author" content="Diandra Marques">
+  <meta name="theme-color" content="#ECE2D3">
+  <meta property="og:title" content="Pour Vince">
+  <meta property="og:description" content="An interactive birthday card for Vince — from Didi.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/2.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+  <!-- VINTAGE BACKGROUND LAYER (fades in once bg.webp is decoded) -->
+  <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
+
+  <!-- HEADER (hidden until open) -->
+  <header class="site-header">
+    <div class="header-brand">
+      <span class="header-title">Pour Vince</span>
+      <span class="header-sub">From Didi :)</span>
+    </div>
+    <div class="header-right">
+      <button class="music-toggle is-off" id="bg-music-toggle" type="button" aria-pressed="false" aria-label="Toggle sound">
+        <span id="bg-music-icon-slot"></span>
+        <span id="bg-music-label"> Off</span>
+      </button>
+      <nav class="stage-indicator" aria-label="Card stages">
+        <button class="stage-dot active" data-target="0" aria-label="Envelope"></button>
+        <button class="stage-dot" data-target="1" aria-label="Cover"></button>
+        <button class="stage-dot" data-target="2" aria-label="Letter"></button>
+        <button class="stage-dot" data-target="3" aria-label="Song Picker"></button>
+        <button class="stage-dot" data-target="4" aria-label="Player and Story"></button>
+        <button class="stage-dot" data-target="5" aria-label="Final Note"></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="site-main">
+    <div class="card-sheet">
+
+      <!-- STAGE 0: ENVELOPE -->
+      <section class="stage active" id="stage-0">
+        <div class="envelope-wrap">
+          <div class="envelope-art-slot">
+            <img class="hand-png" src="assets/1.png" alt="Hand-drawn envelope">
+          </div>
+          <span class="eyebrow">From Brazil to France</span>
+          <h1>Hi, Vince! I have a message for you.</h1>
+          <p>For whenever you have ten minutes on your own.</p>
+          <p>(with music)</p>
+          <button class="wax-seal-btn" id="open-card-btn" type="button">
+            <span id="open-btn-content">
+              <i data-lucide="mail-open" size="15"></i> Open
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 1: COVER -->
+      <section class="stage" id="stage-1">
+        <div class="cover-composition">
+          <div>
+            <span class="eyebrow">2026</span>
+            <h1>Happy birthday!</h1>
+            <p>Another year around the sun, still undefeated in bad jokes and effortless humor. And because I know that somewhere in the cosmos you exist, I won't feel lonely a single moment. So I've created this corner on the internet to celebrate you.</p>
+            <span class="hand-label">Obrigada por existir!</span>
+          </div>
+          <div class="cover-art-stack">
+            <img class="hand-png cover-main-png" src="assets/2.png" alt="Hand-drawn birthday illustration">
+            <div class="cover-sticker-note">^^</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: LETTER -->
+      <section class="stage" id="stage-2">
+        <div class="scrapbook-grid">
+          <div class="blend-figure">
+            <img class="hand-png" src="assets/3.png" alt="Hand-drawn friendship illustration">
+            <span class="figure-caption">across oceans, still family</span>
+          </div>
+          <div>
+            <span class="eyebrow">Inside Note</span>
+            <h2>To the family I picked.</h2>
+            <p>Over the years, we've shared a lot of our worlds with each other. Thank you for every laugh that turned a heavy day into a light one, and for being the kind of friend who feels like home even from far away.</p>
+            <p>To honor that, I've put together songs from my culture that remind me of you and our friendship for whenever you need some warmth.</p>
+            <span class="letter-signature">&mdash; The good ones, I promise</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: SONG PICKER -->
+      <section class="stage" id="stage-3">
+        <div class="selection-header">
+          <div>
+            <span class="eyebrow">Soundtrack</span>
+            <h2>Br Songs I think You should know</h2>
+          </div>
+          <span class="hand-label">tap a song to open the player</span>
+        </div>
+
+        <div class="track-list" id="track-list"></div>
+      </section>
+
+      <!-- STAGE 4: PLAYER + STORY -->
+      <section class="stage" id="stage-4">
+        <div class="player-top-bar">
+          <div>
+            <span class="eyebrow">Now Playing</span>
+            <h2 id="player-heading">Track One</h2>
+          </div>
+          <button class="link-back-btn" id="back-to-songs-btn" type="button">
+            <i data-lucide="list-music" size="15"></i> Back
+          </button>
+        </div>
+
+        <div class="player-story-grid">
+          <div class="player-deck">
+            <div class="deck-art" id="deck-art">
+              <img id="player-art" src="assets/cassia.webp" alt="Track artwork">
+            </div>
+            <div class="deck-title" id="player-title">Track One</div>
+            <div class="deck-artist" id="player-artist">Artist Name</div>
+
+            <div class="progress-track" id="progress-container">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="time-meta" id="time-meta">
+              <span id="current-time">0:00</span>
+              <span id="duration-time">0:00</span>
+            </div>
+
+            <div class="deck-controls">
+              <button class="ctrl-btn" id="prev-track-btn" type="button" aria-label="Previous track">
+                <i data-lucide="skip-back" size="16"></i>
+              </button>
+              <button class="ctrl-btn ctrl-play" id="play-pause-btn" type="button" aria-label="Play or pause">
+                <span id="play-icon-slot"></span>
+              </button>
+              <button class="ctrl-btn" id="next-track-btn" type="button" aria-label="Next track">
+                <i data-lucide="skip-forward" size="16"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div>
+              <span class="story-section-label">The Story &amp; What It Means</span>
+              <p class="story-copy" id="song-story"></p>
+            </div>
+            <a class="translation-link" id="translation-link" href="https://example.com/translation-placeholder" target="_blank" rel="noopener noreferrer">
+              Read Full Translation <i data-lucide="arrow-up-right" size="14"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 5: FINAL PAGE -->
+      <section class="stage" id="stage-5">
+        <div class="final-page">
+          <span class="eyebrow">One Last Thing</span>
+          <p class="final-quote">Come back here when you need to remember you're important.</p>
+          <div class="final-divider"></div>
+          <span class="final-note">Joyeux anniversaire, mon ami.</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER (hidden until open) -->
+  <footer class="site-footer">
+    <div class="footer-meta">Pour Vince &middot; from Didi</div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="prev-stage-btn" type="button" disabled>
+        <i data-lucide="arrow-left" size="14"></i> Back
+      </button>
+      <button class="nav-btn primary" id="next-stage-btn" type="button">
+        Next <i data-lucide="arrow-right" size="14"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+    
+</body>
+</html>
